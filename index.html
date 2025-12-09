@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivekananda International School | Belpahar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+    /* Container for the buttons */
+    .hero-btns {
+    margin-top: 10px;
+    display: flex;          /* Enables flexible layout */
+    gap: 10px;              /* Adds space between buttons */
+    flex-wrap: wrap;        /* Allows items to wrap if needed */
+    }
+    
+    /* Make buttons centered on mobile by default */
+    @media (max-width: 991px) {
+    .hero-btns {
+    justify-content: center;
+    }
+    }
+    
+    /* MOBILE SPECIFIC: Stack them vertically */
+    @media (max-width: 768px) {
+    .hero-btns {
+    flex-direction: column; /* Stacks buttons top-to-bottom */
+    width: 75%;            /* Container takes full width */
+    }
+    
+    .btn {
+    width: 70%;            /* Button stretches to full width */
+    display: block;         /* Ensures it behaves like a block */
+    text-align: center;     /* Centers text inside the button */
+    }
+    }
+    
+        /* --- CONFIGURATION & PALETTE --- */
+        :root {
+            --primary-brown: #2D1B15;
+            --secondary-brown: #4E342E;
+            --accent-orange: #FF7043;
+            --neon-orange: #FFAB91;
+            --bg-cream: #FFF8E1;
+            --bg-white: #ffffff;
+            --text-dark: #3E2723;
+            --neon-glow: 0 0 15px rgba(255, 112, 67, 0.6), 0 0 30px rgba(255, 112, 67, 0.2);
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-cream); color: var(--text-dark); overflow-x: hidden; line-height: 1.7; }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        p { margin-bottom: 1rem; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .sub-heading { color: var(--accent-orange); font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+
+        /* --- BUTTONS (Compact & Side-by-Side) --- */
+        .btn {
+        display: inline-flex; 
+        justify-content: center; 
+        align-items: center;
+        /* 1. Smaller padding for compact look */
+        padding: 10px 20px; 
+        border-radius: 50px; 
+        text-decoration: none;
+        font-weight: 600; 
+        transition: var(--transition); 
+        cursor: pointer;
+        border: 2px solid transparent; 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px; 
+        /* 2. Smaller font size */
+        font-size: 0.75rem; 
+        white-space: nowrap; /* Keeps text on one line */
+        }
+        
+        .btn-primary { background: linear-gradient(135deg, var(--accent-orange), #D84315); color: white; box-shadow: 0 5px 15px rgba(216, 67, 21, 0.3); }
+        .btn-outline { border: 2px solid var(--accent-orange); color: var(--accent-orange); background: transparent; }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: var(--neon-glow); border-color: var(--neon-orange); }
+        .btn-primary:hover { background: var(--neon-orange); color: var(--primary-brown); }
+        .btn-outline:hover { background: var(--accent-orange); color: white; }
+        
+        /* --- BUTTON CONTAINER --- */
+        .hero-btns {
+        margin-top: 30px;
+        width: 100%;             /* Ensures container spans full width */
+        display: flex;
+        justify-content: center; /* Forces buttons to the CENTER */
+        flex-direction: row;     /* Forces side-by-side layout */
+        gap: 15px;               /* Space between buttons */
+        }
+        
+        /* --- BUTTON STYLES (Default) --- */
+        .btn {
+        display: inline-flex; 
+        justify-content: center; 
+        align-items: center;
+        border-radius: 50px; 
+        text-decoration: none;
+        font-weight: 600; 
+        transition: var(--transition); 
+        border: 2px solid transparent; 
+        text-transform: uppercase; 
+        white-space: nowrap;     /* Prevents text from breaking into two lines */
+        
+        /* Desktop Sizes */
+        padding: 14px 35px;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        }
+        
+        .btn-primary { background: linear-gradient(135deg, var(--accent-orange), #D84315); color: white; }
+        .btn-outline { border: 2px solid var(--accent-orange); color: var(--accent-orange); background: transparent; }
+        
+        /* --- MOBILE ADJUSTMENTS (Crucial for side-by-side) --- */
+        @media (max-width: 768px) {
+        .hero-btns {
+        gap: 8px; /* Reduce gap so they fit */
+        }
+        
+        .btn {
+        /* Smaller size specifically for mobile */
+        padding: 10px 15px; 
+        font-size: 0.7rem; 
+        letter-spacing: 0.5px;
+        
+        /* Ensures they don't overflow screen */
+        flex: 0 1 auto; 
+        }
+        }
+        
+        
+        
+        /* --- NAVBAR --- */
+        nav { 
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 15px 0; transition: 0.4s; 
+            color: white;
+        }
+   
+        nav.scrolled { 
+        background: transparent;  /* Changed from rgba(...) */
+        backdrop-filter: blur(20px); /* Keeps the blur effect if you want it */
+        padding: 5px 0; 
+        box-shadow: none; /* Optional: remove shadow if you want it totally invisible */
+        }
+        
+        
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* --- LOGO STYLES --- */
+        .logo {
+            display: flex; align-items: center; gap: 12px; text-decoration: none;
+        }
+        
+        .logo img { height: 50px; width: auto; object-fit: contain; }
+        
+        .logo span {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900;
+            background: linear-gradient(to right, #ffffff 20%, #FFAB91 50%, #ffffff 80%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #ffffff; font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: #FFAB91; text-shadow: 0 0 8px rgba(255, 112, 67, 0.6); }
+        
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: white; }
+   
+        /* --- HERO --- */
+        .hero {
+            position: relative; background: radial-gradient(circle at top right, #5D4037, #2D1B15);
+            min-height: 100vh; display: flex; align-items: center; padding-top: 80px; overflow: hidden;
+            border-bottom-left-radius: 50% 120px; border-bottom-right-radius: 50% 120px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('hero-bg-pattern.png'); opacity: 0.05; /* Optional Texture */
+        }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 25px; background: linear-gradient(to right, #fff, #FFCCBC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.25rem; color: #D7CCC8; margin-bottom: 35px; max-width: 650px; }
+        
+        /* --- SLIDER SECTION --- */
+        .slider-section { position: relative; margin: 50px 0; }
+        .slider-box {
+            position: relative; width: 100%; height: 500px;
+            border-radius: 30px; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border: 4px solid var(--bg-white);
+            background: #2D1B15;
+        }
+        
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 1s ease-in-out;
+            background-size: cover; background-position: center;
+        }
+        .slide.active { opacity: 1; transform: scale(1.05); transition: opacity 1s, transform 6s; }
+        
+        /* --- CARDS & GRID --- */
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .hover-card {
+            background: var(--bg-white); padding: 40px 30px; border-radius: 20px;
+            transition: var(--transition); border: 1px solid rgba(0,0,0,0.05); position: relative; overflow: hidden;
+        }
+        .hover-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(255, 112, 67, 0.15); border-color: var(--neon-orange); }
+        .icon-box {
+            font-size: 2rem; color: var(--accent-orange); margin-bottom: 20px; background: #FFF3E0;
+            width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- PRINCIPAL CARD STYLES --- */
+        .principal-card {
+            background: linear-gradient(135deg, #fff, #FFF8E1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 112, 67, 0.15);
+            margin-bottom: 30px; 
+            border: 1px solid rgba(255,255,255,0.6);
+            position: relative;
+        }
+        .principal-img-ring {
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 0 25px rgba(255, 112, 67, 0.25);
+        }
+        .principal-img-ring img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+        }
+        .quote-text {
+            font-style: italic; color: #5D4037; font-size: 1rem; line-height: 1.8; opacity: 0.9;
+        }
+
+        /* --- CONTACT --- */
+        .contact-section {
+            background: var(--primary-brown); color: white; padding: 80px 0; border-radius: 50px;
+            margin: 50px 20px; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(45, 27, 21, 0.4);
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px; margin-bottom: 20px; color: white; border-radius: 10px; font-family: inherit;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none; border-color: var(--accent-orange); box-shadow: 0 0 10px rgba(255, 112, 67, 0.3); background: rgba(255,255,255,0.1);
+        }
+
+        /* --- SOCIAL ICONS --- */
+        .social-wrapper {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .social-icon {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: transparent; 
+            border: 2px solid var(--primary-brown);
+            color: var(--primary-brown);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); text-decoration: none;
+        }
+        .social-icon svg { width: 22px; height: 22px; fill: currentColor; }
+        .social-icon:hover {
+            background: var(--primary-brown); color: white;
+            box-shadow: 0 0 15px rgba(45, 27, 21, 0.4); 
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { 
+                position: absolute; top: 70px; left: 0; width: 100%; 
+                background: #2D1B15; 
+                flex-direction: column; padding: 20px; display: none; 
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .nav-links a {
+                color: #ffffff !important; font-size: 1.1rem; margin: 10px 0; display: block; text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .slider-box { height: 300px; }
+            .principal-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-flex">
+            <a href="#home" class="logo">
+            <img src="logo.jpg" alt="VIS Logo"> 
+            <span>   V . I . S  </span>
+            </a>
+            
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Legacy</a></li>
+                <li><a href="#gallery">Campus Life</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content reveal active" style="max-width: 750px; color: white;">
+                                <p style="color: var(--accent-orange); font-weight: bold; letter-spacing: 3px; margin-bottom: 10px;">ESTD. 1997 | SCHOOL CODE: OR091</p>
+                <h1>"Education is the Manifestation of Perfection."</h1>
+                <p>Welcome to <strong>Vivekananda International School, Belpahar</strong>. A premier ICSE institution committed to academic rigour, moral integrity, and the holistic development of every child.</p>
+                
+                <div class="hero-btns">
+                <a href="#admissions" class="btn btn-primary">Admissions 2025-26</a>
+                <a href="#about" class="btn btn-outline">Discover Our Legacy</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <div style="background: var(--accent-orange); color: white; padding: 12px 0; overflow: hidden; white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <div class="container" style="font-size: 0.95rem; font-weight: 600;">
+            📢 Admissions Open for Session 2025-26 (Nursery to Class X) | 🏆 Excellence in ICSE Results | 📞 Call: +91 9583420885 | 📍 Located at Jahajpadya, Belpahar
+        </div>
+    </div>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 60px; align-items: center;">
+                
+                <div class="reveal">
+                    <span class="sub-heading">About Our School</span>
+                    <h2 style="font-size: 2.8rem; color: var(--primary-brown); margin-bottom: 25px;">A Legacy of Educational Excellence</h2>
+                    <p>Established in **1997**, Vivekananda International School (VIS) stands as a beacon of knowledge in the Jharsuguda district. Situated in the serene environment of **Jahajpadya**, near the Tata Refractory boundary, we offer a tranquil sanctuary away from the city's noise, perfect for focused learning.</p>
+                    <p>Affiliated to the **Council for the Indian School Certificate Examinations (CISCE), New Delhi**, we blend modern pedagogical techniques with the timeless values of Swami Vivekananda. We believe in nurturing not just scholars, but compassionate leaders of tomorrow.</p>
+                    
+                    <ul style="list-style: none; margin-top: 20px; margin-bottom: 30px;">
+                        <li style="margin-bottom: 10px;">✅ <strong>ICSE Curriculum:</strong> English-medium instruction with a focus on critical thinking.</li>
+                        <li style="margin-bottom: 10px;">✅ <strong>Holistic Growth:</strong> Equal emphasis on Academics, Sports, and Arts.</li>
+                        <li>✅ <strong>Value-Based:</strong> Instilling discipline, respect, and integrity.</li>
+                    </ul>
+
+                    <a href="#contact" class="btn btn-outline" style="border-color: var(--primary-brown); color: var(--primary-brown);">Schedule a Visit</a>
+                </div>
+
+                <div class="reveal">
+                    <div class="principal-card">
+                        <div class="principal-img-ring">
+                            <img src="principal.jpg" alt="Mrs. Seema Rana">
+                        </div>
+                        <h3 style="color: var(--primary-brown); margin-bottom: 5px; font-size: 1.8rem;">Mrs. Seema Rana</h3>
+                        <p style="color: var(--accent-orange); font-weight: bold; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 20px;">PRINCIPAL</p>
+                        <p class="quote-text">
+                            "At VIS, we don't just teach; we ignite the spark of curiosity. Our mission is to provide a safe, inclusive, and stimulating environment where every child feels valued. We are dedicated to molding the 'Future Citizens' of India who are rooted in culture yet global in their outlook."
+                        </p>
+                    </div>
+
+                    <div style="height: 280px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15); margin-top: 30px; position: relative;">
+                                                <img src="campus.jpg" alt="VIS Campus" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 20px; color: white;">
+                            <h4 style="color: white;">Our Campus</h4>
+                            <p style="font-size: 0.85rem; margin-bottom: 0;">A modern ecosystem for learning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding" style="background: #FAF5F0;">
+        <div class="container">
+            <div class="text-center reveal" style="margin-bottom: 50px;">
+                <span class="sub-heading">Gallery</span>
+                <h2 style="color: var(--primary-brown);">Life at VIS</h2>
+                <p style="max-width: 600px; margin: 10px auto; color: #666;">From the science labs to the sports field, witness the vibrant energy of our students.</p>
+            </div>
+
+            <div class="slider-box reveal">
+                                <div class="slide active" style="background-image: url('slide1.jpg');"></div>
+                                <div class="slide" style="background-image: url('slide2.jpg');"></div>
+                                <div class="slide" style="background-image: url('slide3.jpg');"></div>
+                                <div class="slide" style="background-image: url('slide4.jpg');"></div>
+                <div class="slide" style="background-image: url('slide5.jpg');"></div>
+            </div>
+            <div class="text-center" style="margin-top: 25px; font-size: 0.9rem; opacity: 0.7;">
+                * Swipe to see more memories
+            </div>
+        </div>
+    </section>
+
+    <section id="academics" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal" style="margin-bottom: 60px;">
+                <span class="sub-heading">Our Curriculum</span>
+                <h2 style="color: var(--primary-brown);">Academic Excellence</h2>
+            </div>
+            <div class="grid-cards">
+                <div class="hover-card reveal">
+                    <div class="icon-box">🧸</div>
+                    <h3>Pre-Primary Wing</h3>
+                    <p style="font-size: 0.95rem; color: #666;"><strong>Nursery & KG.</strong> A joyful start to the educational journey. We focus on motor skills, phonetics, and social interaction through play-way methods, creating a home away from home.</p>
+                </div>
+                <div class="hover-card reveal">
+                    <div class="icon-box">📚</div>
+                    <h3>Primary School</h3>
+                    <p style="font-size: 0.95rem; color: #666;"><strong>Classes I to V.</strong> Strengthening the foundation. The curriculum emphasizes literacy, numeracy, and environmental awareness, encouraging students to ask 'Why' and 'How'.</p>
+                </div>
+                <div class="hover-card reveal">
+                    <div class="icon-box">🔬</div>
+                    <h3>Secondary School</h3>
+                    <p style="font-size: 0.95rem; color: #666;"><strong>Classes VI to X.</strong> Preparing for the board exams. Rigorous academic training in Science, Mathematics, and Humanities, supplemented by practical lab work and project-based learning.</p>
+                </div>
+                <div class="hover-card reveal">
+                    <div class="icon-box">🏟️</div>
+                    <h3>Beyond Academics</h3>
+                    <p style="font-size: 0.95rem; color: #666;"><strong>Co-Curriculars.</strong> We offer Yoga, Karate, Music, Dance, and Art to ensure physical and emotional well-being. Annual Sports meets and cultural fests provide a platform for talent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admissions" class="section-padding" style="background: var(--primary-brown); background-image: url('pattern-overlay.png');">
+        <div class="container text-center reveal">
+            <h2 style="color: white; margin-bottom: 25px; font-size: 2.5rem;">Admissions Open for 2025-26</h2>
+            <p style="color: #D7CCC8; max-width: 700px; margin: 0 auto 40px; font-size: 1.1rem;">
+                Join the VIS family and give your child the gift of quality education. Prospectus and Admission Forms are available at the school office between <strong>8:00 AM and 2:00 PM</strong>.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:+919583420885" class="btn btn-primary" style="background: white; color: var(--primary-brown);">📞 Call +91 9583420885</a>
+                <a href="#contact" class="btn btn-outline" style="color: white; border-color: white;">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container reveal">
+        <div class="contact-section">
+            <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; padding: 0 20px;">
+                <div>
+                    <span class="sub-heading" style="color: var(--accent-orange);">Contact Us</span>
+                    <h2 style="margin-bottom: 30px;">Get In Touch</h2>
+                    <p style="margin-bottom: 25px; color: #D7CCC8; font-size: 1.1rem;">
+                        <strong>Vivekananda International School</strong><br>
+                        🏢 At - Jahajpadya (Jahajpadiya),<br>
+                        Behind Tata Refractory Boundary,<br>
+                        Belpahar, Jharsuguda, Odisha – 768218.
+                    </p>
+                    <p style="margin-bottom: 15px;"><a href="tel:+919583420885" style="color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <span>📞</span> +91 9583420885
+                    </a></p>
+                    <p style="display: flex; align-items: center; gap: 10px;"><span>✉️</span> info@vischool.in</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <iframe src="https://maps.google.com/maps?q=Vivekananda%20International%20School%20Belpahar&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="200" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px; color: var(--accent-orange);">Quick Enquiry (WhatsApp)</h3>
+                    <p style="font-size: 0.9rem; color: #D7CCC8; margin-bottom: 20px;">Fill this form to open a WhatsApp chat directly with our admission desk.</p>
+                    <form id="contactForm" class="contact-form">
+                        <input type="text" id="name" placeholder="Parent's Name" required>
+                        <input type="text" id="studentClass" placeholder="Admission Required for Class (e.g. Nursery)" required>
+                        <input type="tel" id="phone" placeholder="Your Phone Number">
+                        <textarea id="message" rows="3" placeholder="Any specific query?" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">📤 Send via WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center" style="padding-bottom: 50px; padding-top: 20px;">
+            <div class="social-wrapper">
+                <a href="https://www.facebook.com/share/1CvmwPdhb9/" class="social-icon" title="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.instagram.com/0_0__akash__0_0_" class="social-icon" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0 1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0 1 7.8,2M7.6,4A3.6,3.6 0 0 0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0 0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0 1 18.5,6.75A1.25,1.25 0 0 1 17.25,8A1.25,1.25 0 0 1 16,6.75A1.25,1.25 0 0 1 17.25,5.5M12,7A5,5 0 0 1 17,12A5,5 0 0 1 12,17A5,5 0 0 1 7,12A5,5 0 0 1 12,7M12,9A3,3 0 0 0 9,12A3,3 0 0 0 12,15A3,3 0 0 0 15,12A3,3 0 0 0 12,9Z" /></svg>
+                </a>
+                <a href="https://wa.me/919583420885" class="social-icon" title="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </a>
+                <a href="mailto:info@vischool.in" class="social-icon" title="Email Us">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+                </a>
+            </div>
+            
+            <p style="color: var(--secondary-brown); font-size: 0.9rem;">&copy; 2025 Vivekananda International School, Belpahar. <br> <span style="font-size: 0.8rem; opacity: 0.7;">Designed by AKASH</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Navigation Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // 3. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 4. WhatsApp Form Logic
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const sClass = document.getElementById('studentClass').value;
+            const msg = document.getElementById('message').value;
+            const phone = document.getElementById('phone').value;
+            
+            const whatsappMsg = `*New Admission Enquiry*%0A---------------------------%0A👤 *Name:* ${name}%0A📚 *Class:* ${sClass}%0A📞 *Phone:* ${phone}%0A💬 *Message:* ${msg}`;
+            
+            const url = `https://wa.me/919583420885?text=${whatsappMsg}`;
+            window.open(url, '_blank');
+        });
+
+        // 5. ROTATING IMAGE SLIDER LOGIC
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function rotateSlides() {
+            if (slides.length === 0) return;
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(rotateSlides, 4000);
+    </script>
+</body>
+</html>
